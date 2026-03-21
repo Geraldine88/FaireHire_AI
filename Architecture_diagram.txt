@@ -1,0 +1,52 @@
+                ┌──────────────────────────┐
+                │      Streamlit UI        │		 |
+                │  (Upload, Dashboard)     │		 |
+                └────────────┬─────────────┘
+                             │
+                             ▼
+                ┌──────────────────────────┐
+                │      Resume Parser        │
+                │  (PDF/DOCX → JSON)        │
+                └────────────┬─────────────┘
+                             │
+                             ▼
+                ┌──────────────────────────┐
+                │     PII Detection         │
+                │ (names, emails, phones)   │
+                └────────────┬─────────────┘
+                             │
+                             ▼
+                ┌──────────────────────────┐
+                │     Anonymization         │
+                │ (replace PII tokens)      │
+                └────────────┬─────────────┘
+                             │
+                             ▼
+                ┌──────────────────────────┐
+                │   Embedding Generator     │
+                │ (Sentence Transformers)   │
+                └────────────┬─────────────┘
+                             │
+                             ▼
+                ┌──────────────────────────┐
+                │   LLM Ranking Engine      │
+                │ (Groq Llama 3, Mistral)   │
+                └────────────┬─────────────┘
+                             │
+                             ▼
+                ┌──────────────────────────┐
+                │   Explainability Module   │
+                │ (highlight relevant text) │
+                └────────────┬─────────────┘
+                             │
+                             ▼
+                ┌──────────────────────────┐
+                │   Bias Evaluation Suite   │
+                │ (before vs after anon)    │
+                └────────────┬─────────────┘
+                             │
+                             ▼
+                ┌──────────────────────────┐
+                │     Audit & Logging       │
+                │ (timestamps, model ver.)  │
+                └───────────────────────────┘
