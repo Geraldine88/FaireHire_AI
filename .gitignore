@@ -1,0 +1,49 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+*.so
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Secrets and local config (only .env.example is committed)
+.env
+.env.*
+!.env.example
+
+# Tooling caches and reports
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+.secrets.baseline.tmp
+
+# IDEs and OS files
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db
+
+# FaireHire runtime data: never commit candidate data, vault, or audit logs
+skill/
+data/
+uploads/
+*.vault
+*.vault.*
+audit/
+*.audit.jsonl
+*.log
+
+# Model and download caches
+.cache/
+models/

@@ -1,0 +1,83 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fairehire"
+version = "0.1.0"
+description = "Responsible resume screening: PII anonymization, skills-based ranking, audit logging."
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+authors = [{ name = "Geraldine Nnene" }]
+# Runtime dependencies are added in the phase that needs them (see CLAUDE.md section 10).
+dependencies = []
+
+[project.optional-dependencies]
+# Legacy Streamlit prototype in app/ and core/ (replaced in Phase 2).
+app = [
+    "streamlit>=1.40",
+    "sentence-transformers>=3.0",
+    "numpy>=1.26",
+]
+dev = [
+    "ruff>=0.8",
+    "mypy>=1.13",
+    "bandit[toml]>=1.8",
+    "pip-audit>=2.7",
+    "pytest>=8.3",
+    "pytest-cov>=6.0",
+    "pre-commit>=4.0",
+    "detect-secrets>=1.5",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+# ---------------------------------------------------------------- ruff
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+# Legacy prototype code is excluded until Phase 1 fixes it and Phase 2 moves it into src/.
+extend-exclude = ["app", "core", "evaluation", "security"]
+force-exclude = true  # keep the exclusions when pre-commit passes file names directly
+
+[tool.ruff.lint]
+select = [
+    "E", "W", "F",   # pycodestyle, pyflakes
+    "I",             # isort
+    "B",             # bugbear
+    "UP",            # pyupgrade
+    "S",             # bandit rules
+    "BLE",           # blind except
+    "A",             # shadowed builtins
+    "C4", "SIM", "RET", "PTH", "RUF",
+]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["S101"]  # assert is fine in tests
+
+# ---------------------------------------------------------------- mypy
+[tool.mypy]
+python_version = "3.11"
+strict = true
+warn_unreachable = true
+files = ["src"]
+
+# ---------------------------------------------------------------- pytest
+[tool.pytest.ini_options]
+minversion = "8.0"
+testpaths = ["tests"]
+addopts = "-ra --strict-markers --strict-config"
+
+[tool.coverage.run]
+source = ["fairehire"]
+branch = true
+
+[tool.coverage.report]
+fail_under = 85
+show_missing = true
+
+# ---------------------------------------------------------------- bandit
+[tool.bandit]
+exclude_dirs = ["tests", ".venv"]
